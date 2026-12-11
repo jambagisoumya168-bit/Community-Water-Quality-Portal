@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Login</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eaf6ff;
+            text-align: center;
+        }
+        .login {
+            background: white;
+            padding: 30px;
+            width: 300px;
+            margin: 100px auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px;
+        }
+        button {
+            background: #0077b6;
+            color: white;
+            padding: 12px;
+            border: none;
+            width: 100%;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login">
+    <h2>Admin Login</h2>
+
+    <form onsubmit="return adminLogin()">
+        <input type="text" id="username" placeholder="Admin Username" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+    </form>
+    <p id="message"></p>
+</div>
+
+<script>
+function adminLogin() {
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    if (user === "admin" && pass === "admin123") {
+        window.location.href = "admin-dashboard.html";
+    } else {
+        document.getElementById("message").innerHTML =
+            "Invalid username or password!";
+    }
+    return false;
+}
+</script>
+
+</body>
+</html>

@@ -4,59 +4,110 @@
     <title>Admin Login</title>
     <style>
         body {
-            font-family: Arial;
-            background: #eaf6ff;
+            font-family: Arial, sans-serif;
+            background: #eaf7ff;
+            margin: 0;
             text-align: center;
         }
-        .login {
-            background: white;
-            padding: 30px;
-            width: 300px;
-            margin: 100px auto;
-            border-radius: 10px;
-            box-shadow: 0 0 10px gray;
+
+        header {
+            background: #0077b6;
+            color: white;
+            padding: 25px;
         }
+
+        .login-box {
+            background: white;
+            width: 320px;
+            margin: 70px auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #aaa;
+        }
+
         input {
             width: 90%;
             padding: 12px;
-            margin: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
         }
+
         button {
             background: #0077b6;
             color: white;
-            padding: 12px;
+            padding: 12px 25px;
             border: none;
-            width: 100%;
+            border-radius: 5px;
             cursor: pointer;
+        }
+
+        a {
+            color: #0077b6;
         }
     </style>
 </head>
 <body>
 
-<div class="login">
-    <h2>Admin Login</h2>
+<header>
+    <h1>Admin Login</h1>
+    <p>Community Water Quality Portal</p>
+</header>
 
-    <form onsubmit="return adminLogin()">
-        <input type="text" id="username" placeholder="Admin Username" required>
-        <input type="password" id="password" placeholder="Password" required>
-        <button type="submit">Login</button>
+<div class="login-box">
+    <h2>Welcome Admin</h2>
+
+    <form id="loginForm">
+        <input type="text" id="username"
+               placeholder="Enter Username" required>
+
+        <input type="password" id="password"
+               placeholder="Enter Password" required>
+
+        <button type="submit" id="loginBtn">Login</button>
     </form>
+
     <p id="message"></p>
+    <a href="/">Back to Home</a>
 </div>
 
 <script>
-function adminLogin() {
-    let user = document.getElementById("username").value;
-    let pass = document.getElementById("password").value;
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
 
-    if (user === "admin" && pass === "admin123") {
-        window.location.href = "admin-dashboard.html";
-    } else {
-        document.getElementById("message").innerHTML =
-            "Invalid username or password!";
+    const message = document.getElementById("message");
+    const button = document.getElementById("loginBtn");
+
+    button.disabled = true;
+    message.innerText = "Checking login...";
+
+    try {
+        const response = await fetch("/api/admin/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                username: document.getElementById("username").value,
+                password: document.getElementById("password").value
+            })
+        });
+
+        const result = await response.text();
+
+        if (response.ok && result.trim() === "Login Successful") {
+            window.location.href = "/admin-dashboard";
+        } else {
+            message.innerText = result;
+        }
+
+    } catch (error) {
+        message.innerText = "Unable to connect to server.";
+        console.error(error);
+    } finally {
+        button.disabled = false;
     }
-    return false;
-}
+});
 </script>
 
 </body>

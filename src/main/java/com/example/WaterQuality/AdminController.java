@@ -1,18 +1,35 @@
 package com.example.WaterQuality;
 
+import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
-@RestController
-@RequestMapping("/api/admin")
+@Controller
 @CrossOrigin
 public class AdminController {
 
-    @PostMapping("/login")
+    @GetMapping("/admin-dashboard")
+    public String adminDashboard() {
+        return "admin-dashboard";
+    }
+    @GetMapping("/view-reports")
+public String viewReports() {
+    return "view-reports";
+}
+@GetMapping("/admin-login")
+public String adminLogin() {
+    return "admin-login";
+}
+@GetMapping("/manage-reports")
+public String manageReports() {
+    return "view-reports";
+}
+
+    @PostMapping("/api/admin/login")
+    @ResponseBody
     public String login(@RequestBody AdminLogin admin) {
 
         if ("admin".equals(admin.getUsername())
                 && "admin123".equals(admin.getPassword())) {
-
             return "Login Successful";
         }
 

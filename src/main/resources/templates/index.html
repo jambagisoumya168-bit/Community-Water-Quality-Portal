@@ -1,93 +1,391 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Community Water Quality Portal</title>
-    <style>
-        body {
-            font-family: Arial;
-            margin: 0;
-            background: #eaf7ff;
-            text-align: center;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community Water Quality Portal</title>
 
-        header {
-            background: #0077b6;
-            color: white;
-            padding: 25px;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        nav {
-            background: #023e8a;
-            padding: 15px;
-        }
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f8ff;
+    color: #183b56;
+}
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 15px;
-            font-weight: bold;
-        }
+/* Navigation */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 20px 6%;
+    background: #ffffff;
+    box-shadow: 0 3px 12px #00000012;
+}
 
-        .container {
-            padding: 60px 20px;
-        }
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #0877b9;
+}
 
-        h2 {
-            color: #0077b6;
-        }
+nav a {
+    text-decoration: none;
+    color: #25445b;
+    margin: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
 
-        .btn {
-            background: #0096c7;
-            color: white;
-            padding: 12px 22px;
-            text-decoration: none;
-            border-radius: 5px;
-            display: inline-block;
-            margin: 10px;
-        }
+nav a:hover {
+    color: #0096c7;
+}
 
-        footer {
-            background: #023e8a;
-            color: white;
-            padding: 15px;
-            margin-top: 50px;
-        }
-    </style>
+/* Hero background */
+.hero {
+    min-height: 540px;
+    padding: 110px 8%;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg,
+        rgba(0, 40, 75, 0.88),
+        rgba(0, 105, 160, 0.45)),
+        url("https://images.unsplash.com/photo-1437482078695-73f5ca6c96e2?auto=format&fit=crop&w=1800&q=85");
+
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 25px;
+    margin: 7px;
+    background: #00a6d6;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #0077b6;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid white;
+}
+
+/* Common sections */
+section {
+    padding: 65px 7%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 30px;
+    color: #0877b9;
+    margin-bottom: 15px;
+}
+
+.section-description {
+    text-align: center;
+    color: #637b8d;
+    line-height: 1.7;
+    margin-bottom: 35px;
+}
+
+/* About */
+.about {
+    text-align: center;
+    background: white;
+}
+
+.about p {
+    max-width: 850px;
+    margin: auto;
+    line-height: 1.8;
+    color: #526b7c;
+}
+
+/* Features */
+.features {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 28px 20px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000010;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+}
+
+.card .emoji {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #0877b9;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #637b8d;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.card a {
+    color: #0087c5;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* How it works */
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    text-align: center;
+}
+
+.step {
+    padding: 22px;
+    background: #e0f4ff;
+    border-radius: 10px;
+}
+
+.step h3 {
+    color: #0877b9;
+    margin-bottom: 10px;
+}
+
+/* Footer */
+footer {
+    background: #023e63;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    line-height: 1.8;
+}
+
+footer a {
+    color: #9be4ff;
+    text-decoration: none;
+    margin: 8px;
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+    .features, .steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+}
+
+@media (max-width: 600px) {
+    nav {
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .hero {
+        padding: 75px 6%;
+        min-height: 450px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .features, .steps {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<header>
-    <h1>Community Water Quality Portal</h1>
-    <p>Report Water Problems | Create Awareness | Protect Health</p>
-</header>
-
+<!-- Navigation -->
 <nav>
-    <a href="/">Home</a>
-    <a href="/awareness">Awareness</a>
-    <a href="/report">Report Water Issue</a>
-    <a href="/login">Login</a>
+    <div class="logo">💧 Water Quality Portal</div>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/report">Report Issue</a>
+        <a href="/track-complaint">Track Complaint</a>
+        <a href="/awareness">Awareness</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/admin-login">Admin</a>
+    </div>
 </nav>
 
-<div class="container">
+<!-- Hero Section -->
+<div class="hero">
+    <div class="hero-content">
 
-    <h2>Welcome to Our Water Quality Portal</h2>
+        <h1>Clean Water, Healthy Community</h1>
 
-    <p>
-        This portal helps people report water quality problems
-        and spread awareness about clean and safe drinking water.
-    </p>
+        <p>
+            Welcome to the Community Water Quality Reporting
+            and Awareness Portal. Report water quality problems,
+            track complaints and help protect our water resources.
+        </p>
 
-    <a href="/report" class="btn">Report Water Problem</a>
+        <a href="/report" class="btn">Report Water Issue</a>
 
-    <a href="/awareness" class="btn">Learn More</a>
+        <a href="/track-complaint" class="btn btn-outline">
+            Track Complaint
+        </a>
 
-    <a href="/login" class="btn">User Login</a>
-
+    </div>
 </div>
 
+<!-- About Section -->
+<section class="about">
+
+    <h2 class="section-title">About Our Portal</h2>
+
+    <p class="section-description">
+        Our mission is to encourage community participation
+        in identifying water quality problems and promoting
+        clean and safe drinking water.
+    </p>
+
+</section>
+
+<!-- Features -->
+<section>
+
+    <h2 class="section-title">Our Main Features</h2>
+
+    <p class="section-description">
+        Explore the services available on our portal.
+    </p>
+
+    <div class="features">
+
+        <div class="card">
+            <div class="emoji">📝</div>
+            <h3>Report Water Issues</h3>
+            <p>Submit complaints about unsafe or contaminated water.</p>
+            <a href="/report">Report Now →</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🔍</div>
+            <h3>Track Complaints</h3>
+            <p>Check the current status of your submitted complaint.</p>
+            <a href="/track-complaint">Track Now →</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">💧</div>
+            <h3>Water Awareness</h3>
+            <p>Learn about water safety, conservation and hygiene.</p>
+            <a href="/awareness">Learn More →</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">📊</div>
+            <h3>Admin Dashboard</h3>
+            <p>Authorized administrators can manage water reports.</p>
+            <a href="/admin-login">Admin Login →</a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- How it works -->
+<section style="background:white;">
+
+    <h2 class="section-title">How It Works</h2>
+
+    <p class="section-description">
+        A simple process to report and manage water quality problems.
+    </p>
+
+    <div class="steps">
+
+        <div class="step">
+            <h3>01. Report</h3>
+            <p>Submit your water quality complaint.</p>
+        </div>
+
+        <div class="step">
+            <h3>02. Review</h3>
+            <p>The administrator reviews your complaint.</p>
+        </div>
+
+        <div class="step">
+            <h3>03. Track</h3>
+            <p>Check your complaint status.</p>
+        </div>
+
+        <div class="step">
+            <h3>04. Resolve</h3>
+            <p>The administrator updates the complaint status.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Footer -->
 <footer>
-    <p>Community Water Quality Portal © 2026</p>
+
+    <h3>💧 Community Water Quality Portal</h3>
+
+    <p>Clean Water | Community Awareness | Healthy Living</p>
+
+    <p>
+        <a href="/">Home</a>
+        <a href="/report">Report</a>
+        <a href="/track-complaint">Track</a>
+        <a href="/contact">Contact</a>
+    </p>
+
+    <p>© 2026 Community Water Quality Reporting and Awareness Portal</p>
+
 </footer>
 
 </body>

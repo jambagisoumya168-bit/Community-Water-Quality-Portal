@@ -1,7 +1,214 @@
-fetch("/api/complaints", {
-    method: "POST",
-    headers: {
-        "Content-Type": "application/json"
-    },
-    body: JSON.stringify(complaint)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Water Issue</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0f7fb;
+            color: #333;
+        }
+
+        header {
+            background: #075b91;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        nav {
+            background: #063c68;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 35px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #ccc;
+        }
+
+        h2 {
+            text-align: center;
+            color: #075b91;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #bbb;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        textarea {
+            height: 110px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 22px;
+            background: #0789a8;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #075b91;
+        }
+
+        #message {
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #063c68;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Community Water Quality Portal</h1>
+    <p>Report Water Problems | Create Awareness | Protect Health</p>
+</header>
+
+<nav>
+    <a href="/index.html">Home</a>
+    <a href="/awareness.html">Awareness</a>
+    <a href="/report">Report Issue</a>
+    <a href="/login.html">Login</a>
+</nav>
+
+<div class="container">
+
+    <h2>Report Water Quality Issue</h2>
+    <p>Fill in the details below to report a water problem.</p>
+
+    <form id="complaintForm">
+
+        <label for="name">Full Name</label>
+        <input type="text" id="name" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" required>
+
+        <label for="location">Location / Address</label>
+        <input type="text" id="location" required>
+
+        <label for="issueType">Type of Water Problem</label>
+        <select id="issueType" required>
+            <option value="">Select Problem</option>
+            <option value="Dirty Water">Dirty Water</option>
+            <option value="Bad Smell">Bad Smell</option>
+            <option value="Change in Colour">Change in Colour</option>
+            <option value="Water Leakage">Water Leakage</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label for="description">Problem Description</label>
+        <textarea id="description"
+            placeholder="Describe the water problem..."
+            required></textarea>
+
+        <button type="submit">Submit Complaint</button>
+
+    </form>
+
+    <p id="message"></p>
+
+</div>
+
+<footer>
+    <p>Community Water Quality Portal</p>
+</footer>
+
+<script>
+document.getElementById("complaintForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const complaint = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        location: document.getElementById("location").value,
+        issueType: document.getElementById("issueType").value,
+        description: document.getElementById("description").value
+    };
+
+    const message = document.getElementById("message");
+    const button = document.querySelector("button");
+
+    button.disabled = true;
+    message.textContent = "Submitting complaint...";
+
+    try {
+        const response = await fetch("/api/complaints", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(complaint)
+        });
+
+        if (!response.ok) {
+            throw new Error("Unable to submit complaint");
+        }
+
+        message.textContent =
+            "Complaint submitted successfully!";
+
+        message.style.color = "green";
+
+        document.getElementById("complaintForm").reset();
+
+    } catch (error) {
+        message.textContent =
+            "Submission failed. Please check the backend connection.";
+
+        message.style.color = "red";
+
+    } finally {
+        button.disabled = false;
+    }
 });
+</script>
+
+</body>
+</html>

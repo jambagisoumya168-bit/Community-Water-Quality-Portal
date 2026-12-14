@@ -1,69 +1,248 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>View Reports</title>
-<style>
-body {
-    font-family: Arial;
-    background: #eaf6ff;
-}
-h1 {
-    background: #0077b6;
-    color: white;
-    padding: 20px;
-    text-align: center;
-}
-table {
-    width: 90%;
-    margin: 30px auto;
-    background: white;
-    border-collapse: collapse;
-}
-th, td {
-    border: 1px solid #ccc;
-    padding: 15px;
-    text-align: center;
-}
-th {
-    background: #0077b6;
-    color: white;
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Water Reports</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #eaf6ff;
+        }
+
+        header {
+            background: #0077b6;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            margin: 30px auto;
+        }
+
+        .summary {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            width: 200px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 30px;
+            background: white;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 13px;
+            text-align: center;
+        }
+
+        th {
+            background: #0077b6;
+            color: white;
+        }
+
+        .status {
+            font-weight: bold;
+            color: #0077b6;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            background: #023e8a;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+    </style>
 </head>
+
 <body>
 
-<h1>Community Water Quality Reports</h1>
+<header>
+    <h1>Community Water Quality Reports</h1>
+    <p>Admin Report Management</p>
+</header>
 
-<table>
-<tr>
-<th>Report ID</th>
-<th>Location</th>
-<th>Problem</th>
-<th>Status</th>
-</tr>
+<div class="container">
 
-<tr>
-<td>101</td>
-<td>Hubballi</td>
-<td>Dirty Water</td>
-<td>Pending</td>
-</tr>
+    <div class="summary">
+        <div class="card">
+            <h2 id="total">0</h2>
+            <p>Total Reports</p>
+        </div>
 
-<tr>
-<td>102</td>
-<td>Dharwad</td>
-<td>Bad Smell</td>
-<td>Under Review</td>
-</tr>
+        <div class="card">
+            <h2 id="pending">0</h2>
+            <p>Pending Reports</p>
+        </div>
 
-<tr>
-<td>103</td>
-<td>Vidyanagar</td>
-<td>Water Leakage</td>
-<td>Resolved</td>
-</tr>
+        <div class="card">
+            <h2 id="resolved">0</h2>
+            <p>Resolved Reports</p>
+        </div>
+    </div>
 
-</table>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Report ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Location</th>
+                    <th>Problem</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="reportTable">
+                <tr>
+                    <td colspan="7">Loading reports...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <a href="/admin-dashboard" class="back">
+        Back to Admin Dashboard
+    </a>
+
+</div>
+
+<script>
+async function loadReports() {
+    const table = document.getElementById("reportTable");
+
+    try {
+        const response = await fetch("/api/complaints");
+
+        if (!response.ok) {
+            throw new Error("Unable to load reports");
+        }
+
+        const reports = await response.json();
+
+        document.getElementById("total").textContent = reports.length;
+
+        document.getElementById("pending").textContent =
+            reports.filter(r =>
+                r.status === "Pending" ||
+                r.status === "Under Review"
+            ).length;
+
+        document.getElementById("resolved").textContent =
+            reports.filter(r => r.status === "Resolved").length;
+
+        table.innerHTML = "";
+
+        if (reports.length === 0) {
+            table.innerHTML =
+                '<tr><td colspan="7">No reports found</td></tr>';
+            return;
+        }
+
+        reports.forEach(report => {
+            const row = document.createElement("tr");
+
+            [
+                report.id,
+                report.name,
+                report.email,
+                report.location,
+                report.issueType,
+                report.description
+            ].forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value ?? "";
+                row.appendChild(cell);
+            });
+
+            // Status dropdown
+            const statusCell = document.createElement("td");
+
+            const select = document.createElement("select");
+
+            ["Pending", "Under Review", "Resolved"].forEach(status => {
+                const option = document.createElement("option");
+                option.value = status;
+                option.textContent = status;
+                select.appendChild(option);
+            });
+
+            select.value = report.status || "Pending";
+
+            // Update button
+            const button = document.createElement("button");
+            button.textContent = "Update";
+            button.style.marginLeft = "8px";
+
+            button.onclick = () => {
+                updateStatus(report.id, select.value);
+            };
+
+            statusCell.appendChild(select);
+            statusCell.appendChild(button);
+            row.appendChild(statusCell);
+
+            table.appendChild(row);
+        });
+
+    } catch (error) {
+        table.innerHTML =
+            '<tr><td colspan="7">Unable to load reports. Check the backend.</td></tr>';
+        console.error(error);
+    }
+}
+
+// Update complaint status in database
+async function updateStatus(id, status) {
+    try {
+        const response = await fetch(
+            `/api/complaints/${id}?${new URLSearchParams({status})}`,
+            { method: "PUT" }
+        );
+
+        if (!response.ok) {
+            throw new Error("Status update failed");
+        }
+
+        alert("Complaint status updated successfully!");
+
+        loadReports();
+
+    } catch (error) {
+        alert("Unable to update status.");
+        console.error(error);
+    }
+}
+
+loadReports();
+
+</script>
 
 </body>
 </html>

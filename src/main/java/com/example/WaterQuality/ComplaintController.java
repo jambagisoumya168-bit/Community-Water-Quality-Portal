@@ -1,7 +1,6 @@
 package com.example.WaterQuality;
 
 import org.springframework.web.bind.annotation.*;
-import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -9,40 +8,49 @@ import java.util.List;
 @CrossOrigin
 public class ComplaintController {
 
-    private List<Complaint> complaints = new ArrayList<>();
-    private int nextId = 1;
+    private final ComplaintRepository repository;
 
-    // Submit a new complaint
+    public ComplaintController(ComplaintRepository repository) {
+        this.repository = repository;
+    }
+
+    // Submit complaint
     @PostMapping
     public Complaint submitComplaint(@RequestBody Complaint complaint) {
 
-        complaint.setId(nextId++);
+        complaint.setStatus(null);
         complaint.setStatus("Pending");
 
-        complaints.add(complaint);
-
-        return complaint;
+        return repository.save(complaint);
     }
 
     // View all complaints
     @GetMapping
     public List<Complaint> getComplaints() {
-        return complaints;
+        return repository.findAll();
     }
+    @DeleteMapping("/{id}")
+public String deleteComplaint(@PathVariable Integer id) {
+    if (!repository.existsById(id)) {
+        throw new RuntimeException("Complaint not found");
+    }
+
+    repository.deleteById(id);
+    return "Complaint deleted successfully";
+}
 
     // Update complaint status
     @PutMapping("/{id}")
     public Complaint updateStatus(
-            @PathVariable int id,
+            @PathVariable Integer id,
             @RequestParam String status) {
 
-        for (Complaint c : complaints) {
-            if (c.getId() == id) {
-                c.setStatus(status);
-                return c;
-            }
-        }
+        Complaint complaint = repository.findById(id)
+                .orElseThrow(() ->
+                    new RuntimeException("Complaint not found"));
 
-        return null;
+        complaint.setStatus(status);
+
+        return repository.save(complaint);
     }
 }

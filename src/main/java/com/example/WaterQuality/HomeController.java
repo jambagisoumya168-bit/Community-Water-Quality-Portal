@@ -5,6 +5,11 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
 public class HomeController {
+    
+    @GetMapping("/track-complaint")
+    public String trackComplaint() {
+    return "track-complaint";
+    }
 
     @GetMapping("/")
     public String home() {
@@ -24,5 +29,15 @@ public class HomeController {
     @GetMapping("/login")
     public String login() {
         return "login";
+    }
+
+    @GetMapping("/about")
+    public String about() {
+        return "about";
+    }
+
+    @GetMapping("/contact")
+    public String contact() {
+        return "contact";
     }
 }

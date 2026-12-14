@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Complaint - Water Quality Portal</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0f7fc;
+            color: #263445;
+        }
+
+        header {
+            background: #0877d1;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            margin: 10px;
+            color: #0877d1;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 55px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #00000012;
+        }
+
+        h2 {
+            text-align: center;
+            color: #0877d1;
+        }
+
+        p {
+            text-align: center;
+            color: #64748b;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin: 15px 0;
+            border: 1px solid #ccd6e0;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #0877d1;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #075ca4;
+        }
+
+        #result {
+            margin-top: 25px;
+            padding: 18px;
+            border-radius: 8px;
+            background: #f0f7fc;
+            display: none;
+        }
+
+        #result p {
+            text-align: left;
+            color: #263445;
+            line-height: 1.7;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>💧 Water Quality Portal</h1>
+    <p style="color:white;">Track Your Water Complaint</p>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/report">Report Issue</a>
+    <a href="/awareness">Awareness</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+</nav>
+
+<div class="container">
+
+    <h2>Track Your Complaint</h2>
+
+    <p>Enter your complaint ID to check its current status.</p>
+
+    <input
+        type="number"
+        id="complaintId"
+        placeholder="Enter Complaint ID"
+        min="1">
+
+    <button onclick="trackComplaint()">Track Complaint</button>
+
+    <div id="result"></div>
+
+</div>
+
+<footer>
+    © 2026 Community Water Quality Reporting and Awareness Portal
+</footer>
+
+<script>
+async function trackComplaint() {
+
+    const id = document.getElementById("complaintId").value;
+    const result = document.getElementById("result");
+
+    result.style.display = "block";
+
+    if (!id || Number(id) < 1) {
+        result.textContent = "Please enter a valid complaint ID.";
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/complaints");
+
+        if (!response.ok) {
+            throw new Error("Unable to fetch complaints");
+        }
+
+        const complaints = await response.json();
+
+        const complaint = complaints.find(
+            item => String(item.id) === String(id)
+        );
+
+        if (!complaint) {
+            result.textContent = "No complaint found with this ID.";
+            return;
+        }
+
+        result.innerHTML = "";
+
+        const heading = document.createElement("h3");
+        heading.textContent = "Complaint Details";
+        result.appendChild(heading);
+
+        const details = [
+            ["Complaint ID", complaint.id],
+            ["Name", complaint.name],
+            ["Location", complaint.location],
+            ["Issue", complaint.issueType],
+            ["Status", complaint.status]
+        ];
+
+        details.forEach(([label, value]) => {
+            const line = document.createElement("p");
+            line.textContent = label + ": " + (value ?? "");
+            result.appendChild(line);
+        });
+
+    } catch (error) {
+        result.textContent = "Unable to track complaint. Please try again.";
+        console.error(error);
+    }
+}
+</script>
+
+</body>
+</html>
